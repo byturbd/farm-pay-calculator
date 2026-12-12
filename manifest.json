@@ -1,0 +1,24 @@
+{
+  "name": "পোল্ট্রি খামার হিসাব - FarmPay Pro",
+  "short_name": "খামার হিসাব",
+  "description": "পোল্ট্রি খামারীর মজুরী, ওজন, মৃত্যুহার, FCR ও বিক্রয় মূল্যের সঠিক হিসাব অ্যাপ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f766e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

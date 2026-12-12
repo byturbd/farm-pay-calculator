@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="description" content="পোল্ট্রি খামারী মজুরী ও প্রাপ্য হিসাব ক্যালকুলেটর অ্যাপ" />
+  <title>পোল্ট্রি খামার হিসাব | FarmPay Pro</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Built-in SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M55 24c-8 0-14 6-15 14-7 2-12 8-12 16 0 11 9 20 20 20h14c9 0 16-7 16-16 0-7-4-13-10-15 0-10-5-19-13-19z' fill='%23ffffff'/%3E%3Ccircle cx='69' cy='40' r='3' fill='%230f766e'/%3E%3Cpath d='M78 41l8 3-8 4z' fill='%23f59e0b'/%3E%3Ccircle cx='30' cy='72' r='13' fill='%23f59e0b'/%3E%3Ctext x='30' y='77' font-size='16' font-weight='bold' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%E0%A7%B3%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <!-- Bangla Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 100 100" width="38" height="38">
+            <rect width="100" height="100" rx="22" fill="#0f766e"/>
+            <path d="M55 24c-8 0-14 6-15 14-7 2-12 8-12 16 0 11 9 20 20 20h14c9 0 16-7 16-16 0-7-4-13-10-15 0-10-5-19-13-19z" fill="#ffffff"/>
+            <circle cx="69" cy="40" r="3" fill="#0f766e"/>
+            <path d="M78 41l8 3-8 4z" fill="#f59e0b"/>
+            <circle cx="30" cy="72" r="13" fill="#f59e0b"/>
+            <text x="30" y="77" font-size="16" font-weight="bold" text-anchor="middle" fill="#ffffff">৳</text>
+          </svg>
+        </div>
+        <div>
+          <h1>খামার হিসাব</h1>
+          <span>FarmPay Pro</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-item active" data-tab="dashboard">🏠 ড্যাশবোর্ড</button>
+        <button class="nav-item" data-tab="calculator">🧮 ক্যালকুলেশন</button>
+        <button class="nav-item" data-tab="calendar">📅 ক্যালেন্ডার</button>
+        <button class="nav-item" data-tab="history">📜 ব্যাচ হিস্ট্রি</button>
+        <button class="nav-item" data-tab="settings">⚙️ সেটিংস (নিয়ম)</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="installBtnSide" class="btn-install hidden">📲 অ্যাপ ডাউনলোড করুন</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <!-- Mobile Top Header -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="mobile-logo">🐔</span>
+          <div>
+            <h2>খামার হিসাব</h2>
+            <small id="currentRuleTag">স্ট্যান্ডার্ড রেট: ১৬.৫৭ ৳/কেজি</small>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="installBtnTop" class="btn-install-sm hidden">📲 অ্যাপ ইনস্টল</button>
+          <button id="installGuideBtn" class="btn-icon" title="অ্যাপ ইনস্টল গাইড">ℹ️</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- 1. DASHBOARD TAB -->
+        <section id="tab-dashboard" class="tab-panel active">
+          <div class="hero-card">
+            <div>
+              <span class="badge">স্মার্ট খামার ব্যবস্থাপনা</span>
+              <h3>মুরগির খামারের প্রাপ্য মজুরী হিসাব করুন সহজেই</h3>
+              <p>কোম্পানির বর্তমান নীতিমালা অনুযায়ী ওজন, মৃত্যুহার, FCR এবং গড় বিক্রয় মূল্যের সঠিক হিসাব ও রিপোর্ট কার্ড ডাউনলোড করুন।</p>
+              <div class="hero-btns">
+                <button class="btn-primary" onclick="switchTab('calculator')">🧮 নতুন হিসাব শুরু করুন</button>
+                <button class="btn-outline" onclick="switchTab('settings')">⚙️ নিয়মাবলি দেখুন</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-icon green">📦</span>
+              <div>
+                <small>মোট সেভ করা ব্যাচ</small>
+                <h4 id="statTotalBatches">০ টি</h4>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon amber">💰</span>
+              <div>
+                <small>সর্বমোট আয় (সংরক্ষিত)</small>
+                <h4 id="statTotalIncome">০ ৳</h4>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon blue">⚖️</span>
+              <div>
+                <small>গড় FCR (ব্যাচসমূহ)</small>
+                <h4 id="statAvgFcr">০.০০</h4>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon red">📉</span>
+              <div>
+                <small>গড় মৃত্যুহার</small>
+                <h4 id="statAvgMortality">০.০০%</h4>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Company Rules Summary Card -->
+          <div class="card">
+            <div class="card-header">
+              <h3>📋 কোম্পানির বর্তমান স্ট্যান্ডার্ড শর্তাবলী</h3>
+              <button class="link-btn" onclick="switchTab('settings')">পরিবর্তন করুন →</button>
+            </div>
+            <div class="rules-summary-grid" id="dashboardRulesSummary"></div>
+          </div>
+
+          <!-- Recent History Preview -->
+          <div class="card">
+            <div class="card-header">
+              <h3>🕒 সাম্প্রতিক হিসাবসমূহ</h3>
+              <button class="link-btn" onclick="switchTab('history')">সব দেখুন →</button>
+            </div>
+            <div id="recentHistoryList" class="empty-state">এখনো কোনো ব্যাচের হিসাব সংরক্ষণ করা হয়নি।</div>
+          </div>
+        </section>
+
+        <!-- 2. CALCULATOR TAB -->
+        <section id="tab-calculator" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <h3>🧮 খামার প্রাপ্য ক্যালকুলেটর</h3>
+              <button type="button" class="link-btn" id="resetCalcBtn">ফর্ম রিসেট</button>
+            </div>
+
+            <form id="calcForm" novalidate>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="batchName">খামার / ব্যাচের নাম (ঐচ্ছিক)</label>
+                  <input type="text" id="batchName" placeholder="যেমন: ব্যাচ নং - ০৫ (রহিম খামার)" />
+                </div>
+                <div class="form-group">
+                  <label for="calcDate">তারিখ</label>
+                  <input type="date" id="calcDate" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="chicksReceived">১. কত পিস বাচ্চা রিসিভ করা হয়েছিল? <span class="req">*</span></label>
+                  <input type="number" id="chicksReceived" min="1" step="1" placeholder="যেমন: ১০০০" required />
+                </div>
+                <div class="form-group">
+                  <label for="birdsSold">২. কত পিস মুরগি বিক্রি হয়েছে? <span class="req">*</span></label>
+                  <input type="number" id="birdsSold" min="1" step="1" placeholder="যেমন: ৯৫০" required />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="totalMeatKg">৩. বিক্রি হওয়া মুরগির মোট ওজন (কেজি) <span class="req">*</span></label>
+                  <input type="number" id="totalMeatKg" min="0.01" step="0.01" placeholder="নিচে লট বসালে অটো যোগ হবে" required />
+                  <small class="hint">নিচের বিক্রয় লটে কেজি লিখলে এটি স্বয়ংক্রিয়ভাবে হিসাব হবে।</small>
+                </div>
+                <div class="form-group">
+                  <label for="totalFeedKg">৪. মুরগিতে মোট কত কেজি ফিড খেয়েছে? <span class="req">*</span></label>
+                  <input type="number" id="totalFeedKg" min="0.01" step="0.01" placeholder="যেমন: ২৮৫০" required />
+                </div>
+              </div>
+
+              <!-- Multiple Sales Rates Section -->
+              <div class="sales-box">
+                <div class="sales-box-header">
+                  <div>
+                    <label>৫. বিক্রয় মূল্য ও পরিমাণের বিবরণ <span class="req">*</span></label>
+                    <small class="hint">একাধিক দিনে বা আলাদা রেটে বিক্রি হলে "+ আরও দর যোগ করুন" এ ক্লিক করুন।</small>
+                  </div>
+                  <button type="button" id="addSaleRowBtn" class="btn-secondary">+ আরও দর যোগ করুন</button>
+                </div>
+
+                <div id="salesRowsContainer" class="sales-rows"></div>
+
+                <div class="sales-live-summary">
+                  <span>লটের মোট কেজি: <strong id="liveLotKg">০.০০</strong> কেজি</span>
+                  <span>গড় বিক্রয় মূল্য: <strong id="liveAvgPrice">০.০০</strong> ৳/কেজি</span>
+                </div>
+              </div>
+
+              <div id="formErrorBox" class="error-box hidden"></div>
+
+              <button type="submit" class="btn-primary btn-full">হিসাব সাবমিট করুন ও ফলাফল দেখুন →</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 3. CALENDAR TAB -->
+        <section id="tab-calendar" class="tab-panel">
+          <div class="calendar-layout">
+            <div class="card">
+              <div class="cal-header">
+                <button type="button" id="prevMonthBtn" class="btn-icon">◀</button>
+                <h3 id="calMonthYear">মাস, বছর</h3>
+                <button type="button" id="nextMonthBtn" class="btn-icon">▶</button>
+              </div>
+              <div class="cal-weekdays">
+                <span>রবি</span><span>সোম</span><span>মঙ্গল</span><span>বুধ</span><span>বৃহঃ</span><span>শুক্র</span><span>শনি</span>
+              </div>
+              <div id="calGrid" class="cal-grid"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>📌 তারিখের নোট ও ব্যাচ বয়স</h3>
+              </div>
+              <div class="batch-age-box">
+                <label for="batchStartInput">বাচ্চা উঠানোর তারিখ সেট করুন (ব্যাচ বয়স ট্র্যাকার):</label>
+                <div class="inline-input">
+                  <input type="date" id="batchStartInput" />
+                  <button type="button" id="saveBatchStartBtn" class="btn-secondary">সেট করুন</button>
+                </div>
+                <p id="batchAgeStatus" class="hint"></p>
+              </div>
+
+              <hr class="divider" />
+
+              <form id="calNoteForm">
+                <p>নির্বাচিত তারিখ: <strong id="selectedDateLabel">কোনো তারিখ নির্বাচিত নেই</strong></p>
+                <div class="form-group">
+                  <input type="text" id="calNoteInput" placeholder="নোট লিখুন (যেমন: রানিখেত ভ্যাকসিন / বিক্রি)" />
+                </div>
+                <button type="submit" class="btn-primary btn-full">নোট সেভ করুন</button>
+              </form>
+              <div id="calNotesList" class="notes-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. HISTORY TAB -->
+        <section id="tab-history" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <h3>📜 সংরক্ষিত ব্যাচের হিসাবসমূহ</h3>
+              <button type="button" id="clearHistoryBtn" class="link-btn danger">সব মুছুন</button>
+            </div>
+            <div id="fullHistoryList" class="empty-state">কোনো হিসাব এখনো সেভ করা হয়নি।</div>
+          </div>
+        </section>
+
+        <!-- 5. SETTINGS TAB -->
+        <section id="tab-settings" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <h3>⚙️ কোম্পানির রুলস ও রেট সেটিংস</h3>
+              <button type="button" id="resetSettingsBtn" class="link-btn danger">ডিফল্ট রিসেট</button>
+            </div>
+            <p class="hint mb-15">কোম্পানির নিয়ম পরিবর্তন হলে এখান থেকে সব রেট এডিট করে সেভ করতে পারবেন।</p>
+
+            <form id="settingsForm">
+              <div class="settings-section">
+                <h4>১. মূল মজুরী ও হিসাব পদ্ধতি</h4>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="setBaseWage">স্ট্যান্ডার্ড মজুরী (টাকা/কেজি)</label>
+                    <input type="number" id="setBaseWage" step="0.01" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCalcMode">ওজন/মৃত্যু/FCR হিসাব পদ্ধতি</label>
+                    <select id="setCalcMode">
+                      <option value="proportional">আনুপাতিক (Proportional - নির্ভুল)</option>
+                      <option value="step">পূর্ণ ধাপ অনুযায়ী (Step-wise)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-section">
+                <h4>২. দৈহিক গড় ওজনের নিয়ম</h4>
+                <div class="form-row-3">
+                  <div class="form-group">
+                    <label for="setStdWeight">স্ট্যান্ডার্ড ওজন (কেজি)</label>
+                    <input type="number" id="setStdWeight" step="0.01" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setWeightStep">প্রতি ধাপ (কেজি, যেমন ০.১ = ১০০ গ্রাম)</label>
+                    <input type="number" id="setWeightStep" step="0.01" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setWeightAdj">বোনাস / কর্তন (টাকা)</label>
+                    <input type="number" id="setWeightAdj" step="0.01" required />
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-section">
+                <h4>৩. মৃত্যুহার (Mortality) নিয়ম</h4>
+                <div class="form-row-3">
+                  <div class="form-group">
+                    <label for="setStdMortality">স্ট্যান্ডার্ড মৃত্যুহার (%)</label>
+                    <input type="number" id="setStdMortality" step="0.1" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setMortalityStep">প্রতি ধাপ (%)</label>
+                    <input type="number" id="setMortalityStep" step="0.1" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setMortalityAdj">বোনাস / কর্তন (টাকা)</label>
+                    <input type="number" id="setMortalityAdj" step="0.01" required />
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-section">
+                <h4>৪. এফসিআর (FCR) নিয়ম</h4>
+                <div class="form-row-3">
+                  <div class="form-group">
+                    <label for="setStdFcr">স্ট্যান্ডার্ড FCR</label>
+                    <input type="number" id="setStdFcr" step="0.01" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setFcrStep">প্রতি ধাপ</label>
+                    <input type="number" id="setFcrStep" step="0.01" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setFcrAdj">বোনাস / কর্তন (টাকা)</label>
+                    <input type="number" id="setFcrAdj" step="0.01" required />
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-section">
+                <h4>৫. গড় বিক্রয় মূল্যের নিয়ম (স্ল্যাব ভিত্তিক)</h4>
+                <div class="form-row-4">
+                  <div class="form-group">
+                    <label for="setPriceMin">স্ট্যান্ডার্ড শুরু (৳)</label>
+                    <input type="number" id="setPriceMin" step="0.01" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setPriceMax">স্ট্যান্ডার্ড শেষ (৳)</label>
+                    <input type="number" id="setPriceMax" step="0.01" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setPriceStep">প্রতি ধাপ (টাকা)</label>
+                    <input type="number" id="setPriceStep" step="0.01" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setPriceAdj">বোনাস / কর্তন (টাকা)</label>
+                    <input type="number" id="setPriceAdj" step="0.01" required />
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary btn-full">সেটিংস সংরক্ষণ করুন ✅</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav">
+      <button class="bottom-item active" data-tab="dashboard"><span>🏠</span><small>হোম</small></button>
+      <button class="bottom-item" data-tab="calculator"><span>🧮</span><small>হিসাব</small></button>
+      <button class="bottom-item" data-tab="calendar"><span>📅</span><small>ক্যালেন্ডার</small></button>
+      <button class="bottom-item" data-tab="history"><span>📜</span><small>হিস্ট্রি</small></button>
+      <button class="bottom-item" data-tab="settings"><span>⚙️</span><small>সেটিংস</small></button>
+    </nav>
+  </div>
+
+  <!-- RESULT POPUP MODAL -->
+  <div id="resultModal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeResultModal()"></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📊 খামারীর চূড়ান্ত হিসাব রিপোর্ট</h3>
+        <button class="modal-close" onclick="closeResultModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="result-meta" id="resMeta"></div>
+
+        <!-- 4 Required Key Metrics -->
+        <div class="result-metrics">
+          <div class="metric-tile">
+            <small>গড় ওজন (Avg Weight)</small>
+            <strong id="resAvgWeight">০.০০ কেজি</strong>
+          </div>
+          <div class="metric-tile">
+            <small>মৃত্যুহার (Mortality)</small>
+            <strong id="resMortality">০.০০%</strong>
+          </div>
+          <div class="metric-tile">
+            <small>এফসিআর (FCR)</small>
+            <strong id="resFcr">০.০০</strong>
+          </div>
+          <div class="metric-tile">
+            <small>গড় বিক্রয় মূল্য</small>
+            <strong id="resAvgPrice">০.০০ ৳</strong>
+          </div>
+        </div>
+
+        <!-- Total Pay Banner -->
+        <div class="total-pay-banner">
+          <span>মোট প্রাপ্য টাকা</span>
+          <h2 id="resTotalPay">০.০০ ৳</h2>
+          <small id="resRateFormula">০ কেজি × ০.০০ ৳/কেজি</small>
+        </div>
+
+        <!-- Detailed Adjustment Breakdown -->
+        <div class="breakdown-box">
+          <h4>মজুরী সমন্বয়ের বিস্তারিত বিবরণ</h4>
+          <div id="resBreakdownList" class="breakdown-list"></div>
+        </div>
+
+        <!-- Smart Insight -->
+        <div id="resInsight" class="insight-box"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="downloadImgBtn" class="btn-primary">🖼️ ছবি ডাউনলোড করুন</button>
+        <button id="shareResultBtn" class="btn-secondary">📤 শেয়ার</button>
+        <button id="saveBatchBtn" class="btn-outline">💾 সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTALL GUIDE MODAL -->
+  <div id="installGuideModal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeInstallGuide()"></div>
+    <div class="modal-box modal-sm">
+      <div class="modal-header">
+        <h3>📲 মোবাইল অ্যাপ হিসেবে ইনস্টল</h3>
+        <button class="modal-close" onclick="closeInstallGuide()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>এই ওয়েবসাইটটি আপনার ফোনে অ্যাপ হিসেবে ব্যবহার করতে:</p>
+        <ul class="guide-list">
+          <li><strong>Android (Chrome):</strong> ব্রাউজারের উপরে ডানে <code>⋮</code> মেনুতে ক্লিক করে <strong>"Install app"</strong> বা <strong>"Add to Home screen"</strong> চাপুন।</li>
+          <li><strong>iPhone (Safari):</strong> নিচে Share আইকনে ক্লিক করে <strong>"Add to Home Screen"</strong> সিলেক্ট করুন।</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary btn-full" onclick="closeInstallGuide()">বুঝেছি</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
